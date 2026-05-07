@@ -1,0 +1,83 @@
+from tkinter import *
+import random
+
+root = Tk()
+root.title("HEHEHE")
+root.geometry("900x600")
+root.configure(bg="#f5e6d3")  # beige background
+
+canvas = Canvas(root, bg="#f5e6d3", highlightthickness=0)
+canvas.pack(fill="both", expand=True)
+
+hearts = []
+
+
+def create_heart():
+    x = random.randint(100, 1000)
+
+    heart = canvas.create_text(
+        x,
+        -20,
+        text="❤️💋️",
+        font=("Comic Sans MS", random.randint(20, 60))
+    )
+
+    hearts.append(heart)
+
+
+def move_hearts():
+    for heart in hearts:
+        canvas.move(heart, 0, 20)
+
+    root.after(50, move_hearts)
+
+
+def start_animation():
+    button.place_forget()
+
+    count = 0
+
+    def shower():
+        nonlocal count
+
+        create_heart()
+        count += 1
+
+        if count < 50:  # about 4 seconds
+            root.after(80, shower)
+        else:
+            show_message()
+
+    shower()
+
+
+def show_message():
+    message = Label(
+        root,
+        text="I miss you☹️❤️",
+        font=("Comis Sans MS", 50, "bold"),
+        bg="#f5e6d3",
+        fg="black"
+    )
+
+    message.place(relx=0.5, rely=0.5, anchor="center")
+
+
+button = Button(
+    root,
+    text="Press Me😉",
+    font=("Comic Sans MS", 25, "bold"),
+    bg="#ff69b4",
+    fg="black",
+    activebackground="magenta",
+    padx=25,
+    pady=10,
+    borderwidth=0,
+    command=start_animation
+)
+
+button.place(relx=0.5, rely=0.5, anchor="center")
+
+move_hearts()
+
+root.mainloop()
